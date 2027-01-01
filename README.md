@@ -1,120 +1,121 @@
-# Newsletter — セルフホスト型ニュースレタープラットフォーム
+<p align="center"><img src="docs/cover.png" alt="Newsletter: Manage subscribers and draft newsletter campaigns." width="100%"></p>
 
-Beehiiv・Kitの高額プランから脱出。自分のインフラでニュースレターを運営。購読者データを完全所有。
+# Newsletter
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fpostcabinets-jp%2Fnewsletter&env=NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,SUPABASE_SERVICE_ROLE_KEY&project-name=my-newsletter&repository-name=newsletter)
+**Manage subscribers and draft newsletter campaigns.** Open-source, self-hosted alternative to Beehiiv / Kit.
 
-## なぜ作ったのか
+購読者と配信原稿を管理するニュースレターアプリです。Beehiiv・Kitの代わりに、自分の環境で動かせるオープンソースです。
 
-Beehiivは2024年4月に無警告で値上げ（25K購読者以上で2〜3倍）。Kitは2025年9月に34%値上げ（長期ユーザーは最大400%増）。どちらもアカウント停止は無説明・突然・回復不可。
+[![CI](https://github.com/postcabinets-jp/newsletter/actions/workflows/ci.yml/badge.svg)](https://github.com/postcabinets-jp/newsletter/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-111111)](LICENSE)
+![TypeScript](https://img.shields.io/badge/TypeScript-111111?logo=typescript&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-111111?logo=nextdotjs&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-111111?logo=supabase&logoColor=white)
 
-**Newsletter** はプラットフォームに振り回されない代替として設計した。自分のインフラ上で動き、購読者データを完全所有し、第三者がアカウントを停止できない。
+[English](#english) · [日本語](#日本語)
 
-## 機能
+## English
 
-- **ビジュアルエディタ** — テキスト・画像・ボタン・コードブロックのブロック構成。モバイルプレビュー内蔵。
-- **購読者管理** — CSVインポート・エクスポート、タグセグメント、AND/OR絞り込み
-- **キャンペーン管理** — 下書き・スケジュール・送信・統計（開封率・クリック率）
-- **ビジュアルオートメーション** — 登録・タグ・クリックトリガーからメールシーケンスを構築
-- **アナリティクス** — 購読者増減グラフ・キャンペーン別パフォーマンス・UTM対応
-- **有料サブスク** — Stripe連携。プラットフォームカット0%（Stripe手数料のみ）
-- **オプトインフォーム** — インライン・ポップアップ・スタンドアロン、埋め込みコード発行
-- **カスタムドメイン** — アーカイブページとフォームに独自ドメイン設定
-- **REST API** — APIキー認証でサブスクライバーCRUD・キャンペーン送信
+> **Early stage.** This app has not had a security review. Try it, fork it, and build on it, but don't store real customer data in it yet.
 
-## クイックスタート
+### What it does
 
-### 1. Vercelにデプロイ（推奨）
+- **Subscribers** — add and update subscribers
+- **CSV import** — import subscriber records
+- **CSV export** — export subscriber records
+- **Campaign drafts** — create a campaign
+- **Publication settings** — edit publication details
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fpostcabinets-jp%2Fnewsletter&env=NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,SUPABASE_SERVICE_ROLE_KEY&project-name=my-newsletter&repository-name=newsletter)
+### Not built yet
 
-必要な環境変数:
-- `NEXT_PUBLIC_SUPABASE_URL` — Supabase プロジェクト URL
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY` — Supabase anon key
-- `SUPABASE_SERVICE_ROLE_KEY` — Supabase service role key
+- **Email delivery** — campaigns are marked as sent, but no email goes out
+- **Scheduled sending** — the date is saved, but nothing sends the campaign
+- **A/B testing** — not implemented
 
-### 2. ローカル開発
+### Run it locally
 
-```bash
-# リポジトリをクローン
-git clone https://github.com/postcabinets-jp/newsletter.git
-cd newsletter
+You need Node.js 22 and a [Supabase](https://supabase.com) project.
 
-# 依存関係インストール
-npm install
+1. Clone and install.
 
-# 環境変数設定
-cp .env.example .env.local
-# .env.local を編集して Supabase の認証情報を入力
+   ```bash
+   git clone https://github.com/postcabinets-jp/newsletter.git
+   cd newsletter
+   npm install
+   ```
 
-# データベースマイグレーション実行（Supabase CLI）
-supabase db push
+2. Run the migration in the Supabase SQL editor.
 
-# 開発サーバー起動
-npm run dev
-```
+   - `supabase/migrations/0001_initial_schema.sql`
 
-### 3. Supabaseセットアップ
+3. Create `.env.local`.
 
-1. [Supabase](https://supabase.com) でプロジェクト作成（無料枠可）
-2. SQL Editor で `supabase/migrations/0001_initial_schema.sql` を実行
-3. （任意）`supabase/seed.sql` でサンプルデータ投入
-4. Authentication → Providers で Google OAuth を有効化
+   ```bash
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 
-## 技術スタック
+   # optional / 任意
+   SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+   ```
 
-| レイヤ | 採用技術 |
-|---|---|
-| フロントエンド | Next.js 15 App Router + TypeScript strict |
-| スタイリング | Tailwind CSS v4 + shadcn/ui |
-| データベース | Supabase（PostgreSQL + RLS + Edge Functions） |
-| 認証 | Supabase Auth（Email + Google OAuth） |
-| メール送信 | Resend / Amazon SES / カスタムSMTP切り替え可 |
-| 決済 | Stripe（Webhookで購読状態同期） |
-| ホスティング | Vercel Deploy Button |
+4. Start the app and open http://localhost:3000.
 
-## セキュリティ
+   ```bash
+   npm run dev
+   ```
 
-- 全テーブルに Row Level Security (RLS) を適用 — ユーザー間のデータ漏洩を防止
-- APIキーはbcryptハッシュで保存
-- サーバーアクションのみデータ書き込み可（クライアントからの直接書き込み禁止）
-- Supabase Auth によるJWT認証
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fpostcabinets-jp%2Fnewsletter&env=NEXT_PUBLIC_SUPABASE_ANON_KEY,NEXT_PUBLIC_SUPABASE_URL&project-name=newsletter)
 
-## 環境変数
+### Stack and tests
 
-```env
-# Supabase（必須）
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+Next.js 16 · React 19 · TypeScript 5 · Supabase · Tailwind CSS 4 · Recharts 3 · TipTap 3 · React Flow 11 · Zod 4
 
-# アプリ
-NEXT_PUBLIC_APP_URL=https://yourdomain.com
+`npm test` runs unit tests for input validation. There are no end-to-end tests yet.
 
-# メール（任意 — Resend推奨）
-RESEND_API_KEY=re_your_api_key
+## 日本語
 
-# Stripe（任意 — マネタイズ機能使用時）
-STRIPE_SECRET_KEY=sk_live_your_key
-STRIPE_WEBHOOK_SECRET=whsec_your_secret
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_live_your_key
-```
+> **開発の初期段階です。** セキュリティの専門的な確認は受けていません。試用や改造は自由ですが、実際の顧客データはまだ入れないでください。
 
-## ロードマップ
+### できること
 
-- [ ] リッチなTiptapブロックエディタ（現在はMarkdownエディタ）
-- [ ] React Flowビジュアルオートメーションビルダー
-- [ ] CSVインポート実装
-- [ ] Stripe Webhook実装
-- [ ] A/Bテスト（件名）
-- [ ] RSS-to-Email
-- [ ] リファラルプログラム
-- [ ] DKIM/DMARC設定ガイド
+- **購読者**: 購読者を追加・更新
+- **CSV取込**: 購読者を取り込む
+- **CSV出力**: 購読者を書き出す
+- **原稿**: 配信原稿を作成
+- **配信設定**: 発行情報を編集
 
-## ライセンス
+### まだできないこと
 
-MIT License
+- **メールの配信**: 送信済みと表示されますが、実際には送られません
+- **予約配信**: 日時は保存されますが、配信されません
+- **A/Bテスト**: 未実装です
+
+### 手元で動かす
+
+Node.js 22と[Supabase](https://supabase.com)のプロジェクトが必要です。
+
+1. コードを取得して、必要なパッケージを入れます。
+
+   ```bash
+   git clone https://github.com/postcabinets-jp/newsletter.git
+   cd newsletter
+   npm install
+   ```
+
+2. SupabaseのSQLエディタで、次のファイルを実行します。
+
+   - `supabase/migrations/0001_initial_schema.sql`
+
+3. 上の英語の手順3と同じ内容で`.env.local`を作ります。
+
+4. `npm run dev`で起動し、http://localhost:3000 を開きます。
+
+`npm test`で入力チェックの単体テストが動きます。画面を通したテストはまだありません。
+
+## License
+
+[MIT](LICENSE)
 
 ---
 
-Built by [POST CABINETS](https://postcabinets.co.jp)
+Built by [POSTCABINETS](https://post-cabinets.com) in Osaka, Japan. More projects: [github.com/postcabinets-jp](https://github.com/postcabinets-jp)

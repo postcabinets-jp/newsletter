@@ -251,10 +251,6 @@ CREATE POLICY "org members can read campaign_events"
     )
   );
 
-CREATE POLICY "service role can insert events"
-  ON campaign_events FOR INSERT
-  WITH CHECK (true);
-
 CREATE INDEX idx_campaign_events_campaign ON campaign_events(campaign_id, event_type);
 CREATE INDEX idx_campaign_events_subscriber ON campaign_events(subscriber_id);
 CREATE INDEX idx_campaign_events_occurred ON campaign_events(occurred_at);
@@ -322,11 +318,6 @@ CREATE POLICY "org members can view enrollments"
       WHERE o.owner_id = auth.uid()
     )
   );
-
-CREATE POLICY "service role can manage enrollments"
-  ON automation_enrollments FOR ALL
-  WITH CHECK (true)
-  USING (true);
 
 CREATE INDEX idx_enrollments_next_step ON automation_enrollments(next_step_at) WHERE status = 'active';
 
@@ -428,11 +419,6 @@ CREATE POLICY "org members can view subscriptions"
       WHERE o.owner_id = auth.uid()
     )
   );
-
-CREATE POLICY "service role can manage subscriptions"
-  ON subscriber_subscriptions FOR ALL
-  WITH CHECK (true)
-  USING (true);
 
 CREATE INDEX idx_subscriber_subscriptions_subscriber ON subscriber_subscriptions(subscriber_id);
 CREATE INDEX idx_subscriber_subscriptions_status ON subscriber_subscriptions(status);
