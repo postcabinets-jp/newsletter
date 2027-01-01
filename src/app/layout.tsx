@@ -10,15 +10,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Newsletter — セルフホスト型ニュースレタープラットフォーム",
-    template: "%s | Newsletter",
-  },
-  description:
-    "Beehiiv・Kitの高額プランから脱出。自分のインフラでニュースレターを運営。購読者データを完全所有。",
+  title: { default: "Newsletter | POSTCABINETS", template: "%s | Newsletter" },
+  description: "Manage subscribers and draft newsletter campaigns. 購読者と配信原稿を管理するニュースレターアプリです。",
   openGraph: {
+    title: "Newsletter",
+    description: "Manage subscribers and draft newsletter campaigns. 購読者と配信原稿を管理するニュースレターアプリです。",
     type: "website",
-    locale: "ja_JP",
   },
 };
 

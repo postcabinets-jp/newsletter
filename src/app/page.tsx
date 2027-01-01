@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import cover from "../../docs/cover.png";
@@ -60,11 +59,6 @@ const features = [
     ]
   }
 ];
-
-export const metadata: Metadata = {
-  title: "Newsletter | POSTCABINETS",
-  description: "Manage subscribers and draft newsletter campaigns. 購読者と配信原稿を管理するニュースレターアプリです。",
-};
 
 export default function Home() {
   return (
